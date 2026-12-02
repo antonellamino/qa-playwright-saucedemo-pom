@@ -16,6 +16,20 @@ test.describe('modulo de inicio de sesion - ticket US-0001', () => {
         //validación de que ademas de redirigir, cargó la página
         await expect(page.locator('[data-test="title"]')).toHaveText('Products');
 
-    })
+    });
+
+    test('US-0001 - CP02- inicio de sesion fallido por usuario bloqueado', async ({ page }) => {
+
+        const loginPage = new LoginPage(page);
+        await loginPage.navegarLogin();
+        await loginPage.iniciarSesion("locked_out_user", "secret_sauce");
+
+        //validacion de cartel de error visible
+        await expect(loginPage.errorMessage).toBeVisible();
+
+        //validacion de texto dentro del cartel de error
+        await expect(loginPage.errorMessage).toContainText("Epic sadface: Sorry, this user has been locked out");
+
+    });
 
 })
