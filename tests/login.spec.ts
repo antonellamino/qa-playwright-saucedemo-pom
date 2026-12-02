@@ -55,4 +55,15 @@ test.describe('modulo de inicio de sesion - ticket US-0001', () => {
 
     });
 
+    test('US-0001 - CP05 - inicio de sesion fallido por password vacio', async ({ page }) => {
+
+        const loginPage = new LoginPage(page);
+        await loginPage.navegarLogin();
+        await loginPage.iniciarSesion("standard_user", "");
+
+        await expect(loginPage.errorMessage).toBeVisible();
+        await expect(loginPage.errorMessage).toContainText("Epic sadface: Password is required");
+
+    });
+
 })
