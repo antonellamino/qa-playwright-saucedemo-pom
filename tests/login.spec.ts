@@ -41,6 +41,18 @@ test.describe('modulo de inicio de sesion - ticket US-0001', () => {
         await expect(loginPage.errorMessage).toBeVisible();
         await expect(loginPage.errorMessage).toContainText("Epic sadface: Username and password do not match any user in this service");
 
-    })
+    });
+
+
+    test('US-0001 - CP04 - inicio de sesion fallido por username vacio', async ({ page }) => {
+
+        const loginPage = new LoginPage(page);
+        await loginPage.navegarLogin();
+        await loginPage.iniciarSesion("", "secret_sauce");
+
+        await expect(loginPage.errorMessage).toBeVisible();
+        await expect(loginPage.errorMessage).toContainText("Epic sadface: Username is required");
+
+    });
 
 })
