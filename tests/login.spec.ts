@@ -1,0 +1,21 @@
+import { test, expect } from '@playwright/test';
+import { LoginPage } from '../pages/LoginPage';
+
+test.describe('modulo de inicio de sesion - ticket US-0001', () => {
+
+    test('US-0001 - CP01- inicio de sesion exitoso con credenciales validas', async ({ page }) => {
+
+        const loginPage = new LoginPage(page);
+        
+        await loginPage.navegarLogin();
+        await loginPage.iniciarSesion("standard_user", "secret_sauce");
+
+        //validacion de que redirigió
+        await expect(page).toHaveURL(/inventory\.html/) //tiene autowaiting, h 5 seg
+
+        //validación de que ademas de redirigir, cargó la página
+        await expect(page.locator('[data-test="title"]')).toHaveText('Products');
+
+    })
+
+})
