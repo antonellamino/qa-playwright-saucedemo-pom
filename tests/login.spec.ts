@@ -32,4 +32,15 @@ test.describe('modulo de inicio de sesion - ticket US-0001', () => {
 
     });
 
+    test('US-0001 - CP03 - inicio de sesion fallido por credenciales invalidas', async ({ page }) => {
+
+        const loginPage = new LoginPage(page);
+        await loginPage.navegarLogin();
+        await loginPage.iniciarSesion("usuario_falso", "clave_falsa");
+
+        await expect(loginPage.errorMessage).toBeVisible();
+        await expect(loginPage.errorMessage).toContainText("Epic sadface: Username and password do not match any user in this service");
+
+    })
+
 })
