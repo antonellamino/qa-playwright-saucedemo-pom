@@ -1,0 +1,28 @@
+import { test, expect } from '@playwright/test';
+import { InventoryPage } from '../pages/InventoryPage';
+import { LoginPage } from '../pages/LoginPage';
+
+test.describe('modulo de gestion del carrito de compras desde el catalogo - ticket US-0002', () => {
+
+    let inventoryPage: InventoryPage;
+    let loginPage: LoginPage;
+
+
+    test.beforeEach( async ({ page }) => {
+
+        loginPage = new LoginPage(page);
+        inventoryPage = new InventoryPage(page);
+
+        await loginPage.navegarLogin();
+        await loginPage.iniciarSesion('standard_user', 'secret_sauce');
+
+    });
+
+    test('US-0002 - CP01- , agregar un producto al carrito y verificar contador', async ({ page }) => {
+
+        await inventoryPage.agregarProductoCarrito('backpack');
+
+        await expect(inventoryPage.getBotonRemove('backpack')).toBeVisible();
+        await expect(inventoryPage.cartBadge).toHaveText('1');
+    });
+})
