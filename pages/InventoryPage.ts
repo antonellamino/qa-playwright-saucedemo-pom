@@ -19,7 +19,7 @@ export class InventoryPage {
     }
 
     async eliminarProductoCarrito(nombreProducto: string) {
-        await this.page.locator(`[data-test="remove-sauce-labs-${nombreProducto}"]`);
+        await this.page.locator(`[data-test="remove-sauce-labs-${nombreProducto}"]`).click();
     }
 
     getBotonRemove(nombreProducto: string): Locator {

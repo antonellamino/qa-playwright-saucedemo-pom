@@ -15,14 +15,24 @@ test.describe('modulo de gestion del carrito de compras desde el catalogo - tick
 
         await loginPage.navegarLogin();
         await loginPage.iniciarSesion('standard_user', 'secret_sauce');
-
     });
 
-    test('US-0002 - CP01- , agregar un producto al carrito y verificar contador', async ({ page }) => {
+
+    test('US-0002 - CP01- , agregar un producto al carrito y verificar contador', async () => {
 
         await inventoryPage.agregarProductoCarrito('backpack');
 
         await expect(inventoryPage.getBotonRemove('backpack')).toBeVisible();
         await expect(inventoryPage.cartBadge).toHaveText('1');
     });
+
+    test('US-0002 - CP02- , agregar 3 productos al carrito y verificar contador', async () => {
+
+        await inventoryPage.agregarProductoCarrito('backpack');
+        await inventoryPage.agregarProductoCarrito('bolt-t-shirt');
+        await inventoryPage.agregarProductoCarrito('fleece-jacket');
+
+        await expect(inventoryPage.getBotonRemove('backpack')).toBeVisible();
+        await expect(inventoryPage.cartBadge).toHaveText('3');
+    })
 })
