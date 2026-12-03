@@ -34,5 +34,13 @@ test.describe('modulo de gestion del carrito de compras desde el catalogo - tick
 
         await expect(inventoryPage.getBotonRemove('backpack')).toBeVisible();
         await expect(inventoryPage.cartBadge).toHaveText('3');
-    })
+    });
+
+    test('US-0002 - CP03- , quitar producto del carrito', async () => {
+
+        await inventoryPage.agregarProductoCarrito('backpack');
+        await inventoryPage.eliminarProductoCarrito('backpack');
+
+        await expect(inventoryPage.cartBadge).not.toBeVisible();
+    });
 })
