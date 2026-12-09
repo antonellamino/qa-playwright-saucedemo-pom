@@ -22,8 +22,13 @@ export class InventoryPage {
         await this.page.locator(`[data-test="remove-sauce-labs-${nombreProducto}"]`).click();
     }
 
+    //metodo para mirar el boton una vez que se agrega el producto al carrito, chequea si cambió
     getBotonRemove(nombreProducto: string): Locator {
         return this.page.locator(`[data-test="remove-sauce-labs-${nombreProducto}"]`);
+    }
+
+    async irAlCarrito(){
+        await this.cartLink.click();
     }
 
 }

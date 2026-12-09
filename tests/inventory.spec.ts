@@ -8,6 +8,7 @@ test.describe('modulo de gestion del carrito de compras desde el catalogo - tick
     let loginPage: LoginPage;
 
 
+    //se ejecuta antes de cada test que este dentro del mismo test describe para no tener que repetir pasos
     test.beforeEach( async ({ page }) => {
 
         loginPage = new LoginPage(page);
