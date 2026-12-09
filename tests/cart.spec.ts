@@ -29,6 +29,13 @@ test.describe('modulo de gestion del carrito de compras desde /cart.html', () =>
         await expect(cartPage.quantityItem).toHaveText('1');
     });
 
+    test('US-0003 - CP02, eliminar producto desde adentro del carrito', async() => {
+        
+        await cartPage.eliminarProductoDelCarrito('backpack');
+        await expect(cartPage.getProductoPorNombre('Sauce Labs Backpack')).not.toBeVisible(); 
+        await expect(inventoryPage.cartBadge).not.toBeVisible();
+    });
+
     
 });
 
