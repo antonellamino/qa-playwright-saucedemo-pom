@@ -19,10 +19,43 @@ test.describe('modulo de checkout', () => {
         cartPage = new CartPage(page);
         checkoutPage = new CheckoutPage(page);
 
+        await loginPage.navegarLogin(); 
         await loginPage.iniciarSesion('standard_user', 'secret_sauce');
         await inventoryPage.agregarProductoCarrito('backpack');
+        await inventoryPage.irAlCarrito();
         await cartPage.irAlCheckout();
     });
 
-    
+    test('US-0004 - CP01, verifica checkout con campos completos', async () => {
+
+        await expect(checkoutPage.checkoutTitle).toHaveText('Checkout: Your Information');
+        await checkoutPage.completarFormulario('Erika', 'Mino', '1900');
+        await checkoutPage.continuarCheckout();
+        await expect(checkoutPage.checkoutTitle).toHaveText('Checkout: Overview');
+    })
+
+    test('US-0004 - CP02, verifica checkout con campo firstname vacio', async () => {
+
+        await expect(checkoutPage.checkoutTitle).toHaveText('Checkout: Your Information');
+        await checkoutPage.completarFormulario('','Mino', '1900');
+        await checkoutPage.continuarCheckout();
+        await expect(checkoutPage.errorMessage).toHaveText('Error: First Name is required');
+    });
+
+    test('US-0004 - CP03, verifica checkout con campo lastname vacio', async () => {
+
+        await expect(checkoutPage.checkoutTitle).toHaveText('Checkout: Your Information');
+        await checkoutPage.completarFormulario('Erika','', '1900');
+        await checkoutPage.continuarCheckout();
+        await expect(checkoutPage.errorMessage).toHaveText('Error: Last Name is required');
+    });
+
+    test('US-0004 - CP04, verifica checkout con campo postal code vacio', async () => {
+
+        await expect(checkoutPage.checkoutTitle).toHaveText('Checkout: Your Information');
+        await checkoutPage.completarFormulario('Erika','Mino', '');
+        await checkoutPage.continuarCheckout();
+        await expect(checkoutPage.errorMessage).toHaveText('Error: Postal Code is required');
+    });
+
 })
