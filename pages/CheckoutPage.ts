@@ -10,6 +10,10 @@ export class CheckoutPage {
     readonly lastName: Locator;
     readonly pc: Locator;
     readonly errorMessage: Locator;
+    readonly itemName: Locator;
+    readonly totalItems: Locator;
+    readonly finishButton: Locator;
+    readonly backHomeButton: Locator;
 
     constructor(page: Page){
         this.page = page;
@@ -20,6 +24,10 @@ export class CheckoutPage {
         this.lastName = page.locator('[data-test="lastName"]');
         this.pc = page.locator('[data-test="postalCode"]');
         this.errorMessage = page.locator('[data-test="error"]');
+        this.itemName = page.locator('[data-test="inventory-item-name"]');
+        this.totalItems = page.locator('[data-test="total-label"]');
+        this.finishButton = page.locator('[data-test="finish"]');
+        this.backHomeButton = page.locator('[data-test="back-to-products"]');  
     }
 
     async completarFormulario(firstName: string='', lastName: string='', pc: string=''){
@@ -28,7 +36,13 @@ export class CheckoutPage {
         if(pc) await this.pc.fill(pc);
     }
 
-    continuarCheckout(){
-        this.continueButton.click();
+    async continuarCheckout(){
+        await this.continueButton.click();
     }
+
+    async volverAlInicio(){
+        await this.backHomeButton.click();
+    }
+
+
 }

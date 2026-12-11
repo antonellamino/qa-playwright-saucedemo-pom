@@ -58,4 +58,23 @@ test.describe('modulo de checkout', () => {
         await expect(checkoutPage.errorMessage).toHaveText('Error: Postal Code is required');
     });
 
+    test('US-0004 - CP05, flujo E2E completo de compra exitosa hasta volver al catalogo', async () => {
+
+        //se completan datos y se avanza al resumen de compra
+        await checkoutPage.completarFormulario('Erika','Mino', '1900');
+        await checkoutPage.continuarCheckout();
+        await expect(checkoutPage.checkoutTitle).toHaveText('Checkout: Overview');
+
+        //se valida que el producto y el total aparezcan en el resumen de compra
+        await expect(checkoutPage.itemName).toHaveText('Sauce Labs Backpack');
+        await expect(checkoutPage.totalItems).toHaveText('Total: $32.39');
+        await checkoutPage.finishButton.click();
+        await expect(checkoutPage.checkoutTitle).toHaveText('Checkout: Complete!');
+        await expect (inventoryPage.cartBadge).not.toBeVisible();
+
+        //cierre del ciclo y retorno al catalogo
+        await checkoutPage.volverAlInicio();
+        await expect(inventoryPage.pageTitle).toHaveText('Products');
+    });
+
 })
