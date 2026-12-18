@@ -21,6 +21,17 @@ test.describe('menu hamburguesa - ticket US-0005', () => {
         await expect(loginPage.loginButton).toBeVisible();
     });
 
-    
+    test('US0005 - CP02, ir al menu hamburguesa y resetear app', async ({ page }) => {
+
+        const menuPage = new MenuPage(page);
+        const inventoryPage = new InventoryPage(page);
+
+        await inventoryPage.agregarProductoCarrito('backpack');
+        await expect(inventoryPage.cartBadge).toHaveText('1');
+        await menuPage.irAlMenu();
+        await expect(menuPage.resetLink).toBeVisible();
+        await menuPage.resetLink.click();
+        await expect(inventoryPage.cartBadge).not.toBeVisible();
+    });
 
 })
