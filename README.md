@@ -24,12 +24,14 @@ qa-automation-saucedemo/
 │   ├── LoginPage.ts            # Locators y acciones de autenticación
 │   ├── InventoryPage.ts        # Locators y acciones del catálogo y ordenamiento
 │   ├── CartPage.ts             # Locators y acciones del carrito de compras
-│   └── CheckoutPage.ts         # Locators y acciones del flujo completo de checkout
+│   ├── CheckoutPage.ts         # Locators y acciones del flujo completo de checkout
+│   └── MenuPage.ts             # Locators y acciones del flujo de menu hamburguesa para logout y reset app
 ├── tests/
 │   ├── login.spec.ts           # Casos de prueba de inicio de sesión (US-0001)
 │   ├── inventory.spec.ts       # Casos de prueba del catálogo de productos (US-0002)
 │   ├── cart.spec.ts            # Casos de prueba de gestión del carrito (US-0003)
-│   └── checkout.spec.ts        # Casos de prueba de formulario y compra E2E (US-0004)
+│   ├── checkout.spec.ts        # Casos de prueba de formulario y compra E2E (US-0004)
+│   └── menu.spec.ts            # Casos de prueba menu hamburgesa
 ├── playwright.config.ts        # Configuración global de navegadores, reportes y timeouts
 └── package.json
 └── README.md
@@ -41,6 +43,7 @@ qa-automation-saucedemo/
 - **US-0002 (Inventario):** Visualización de catálogo, ordenamiento de productos y agregado al carrito.
 - **US-0003 (Carrito):** Verificación de ítems agregados, eliminación de productos y navegación al checkout.
 - **US-0004 (Checkout):** Validación de campos obligatorios del formulario (`CP01` a `CP04`) y flujo E2E completo de compra hasta la confirmación final (`CP05`).
+- **US-0005 (Menu):** Verificación de menu hamburguesa, link logout y link reset all.
 
 
 
